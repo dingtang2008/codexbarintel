@@ -112,9 +112,8 @@ extension StatusItemController {
         }
         guard self.settings.hasUnreadableManagedCodexAccountStore == false else {
             self.presentLoginAlert(
-                title: "Managed Codex accounts unavailable",
-                message: "CodexBar could not read managed account storage. " +
-                    "Recover the store before adding another account.")
+                title: L("Managed Codex accounts unavailable"),
+                message: L("CodexBar could not read managed account storage. Recover the store before adding another account."))
             return
         }
 
@@ -263,21 +262,20 @@ extension StatusItemController {
            error == .authenticationInProgress
         {
             info = LoginAlertInfo(
-                title: "Codex account login already running",
-                message: "Wait for the current managed Codex login to finish before adding another account.")
+                title: L("Codex account login already running"),
+                message: L("Wait for the current managed Codex login to finish before adding another account."))
         } else if let error = error as? ManagedCodexAccountServiceError {
-            let message = switch error {
+            let message: String = switch error {
             case .loginFailed:
-                "Managed Codex login did not complete. Try again after finishing the browser login flow."
+                L("Managed Codex login did not complete. Try again after finishing the browser login flow.")
             case .missingEmail:
-                "Codex login completed, but no account email was available. " +
-                    "Try again after confirming the account is fully signed in."
+                L("Codex login completed, but no account email was available. Try again after confirming the account is fully signed in.")
             case let .unsafeManagedHome(path):
-                "CodexBar refused to modify an unexpected managed home path: \(path)"
+                L("CodexBar refused to modify an unexpected managed home path: \(path)")
             }
-            info = LoginAlertInfo(title: "Could not add Codex account", message: message)
+            info = LoginAlertInfo(title: L("Could not add Codex account"), message: message)
         } else {
-            info = LoginAlertInfo(title: "Could not add Codex account", message: error.localizedDescription)
+            info = LoginAlertInfo(title: L("Could not add Codex account"), message: error.localizedDescription)
         }
 
         self.presentLoginAlert(title: info.title, message: info.message)
@@ -289,18 +287,18 @@ extension StatusItemController {
             return
         case .missingBinary:
             self.presentLoginAlert(
-                title: "Claude CLI not found",
-                message: "Install the Claude CLI (npm i -g @anthropic-ai/claude-code) and try again.")
+                title: L("Claude CLI not found"),
+                message: L("Install the Claude CLI with the native installer (curl -fsSL https://claude.ai/install.sh | bash) or via npm (npm i -g @anthropic-ai/claude-code), then try again."))
         case let .launchFailed(message):
-            self.presentLoginAlert(title: "Could not start claude /login", message: message)
+            self.presentLoginAlert(title: L("Could not start claude /login"), message: message)
         case .timedOut:
             self.presentLoginAlert(
-                title: "Claude login timed out",
+                title: L("Claude login timed out"),
                 message: self.trimmedLoginOutput(result.output))
         case let .failed(status):
-            let statusLine = "claude /login exited with status \(status)."
+            let statusLine = L("claude /login exited with status \(status).")
             let message = self.trimmedLoginOutput(result.output.isEmpty ? statusLine : result.output)
-            self.presentLoginAlert(title: "Claude login failed", message: message)
+            self.presentLoginAlert(title: L("Claude login failed"), message: message)
         }
     }
 
@@ -348,10 +346,10 @@ extension StatusItemController {
             nil
         case .missingBinary:
             LoginAlertInfo(
-                title: "Gemini CLI not found",
-                message: "Install the Gemini CLI (npm i -g @google/gemini-cli) and try again.")
+                title: L("Gemini CLI not found"),
+                message: L("Install the Gemini CLI (npm i -g @google/gemini-cli) and try again."))
         case let .launchFailed(message):
-            LoginAlertInfo(title: "Could not open Terminal for Gemini", message: message)
+            LoginAlertInfo(title: L("Could not open Terminal for Gemini"), message: message)
         }
     }
 
@@ -374,8 +372,8 @@ extension StatusItemController {
 
     func postLoginNotification(for provider: UsageProvider) {
         let name = ProviderDescriptorRegistry.descriptor(for: provider).metadata.displayName
-        let title = "\(name) login successful"
-        let body = "You can return to the app; authentication finished."
+        let title = L("\(name) login successful")
+        let body = L("You can return to the app; authentication finished.")
         AppNotifications.shared.post(idPrefix: "login-\(provider.rawValue)", title: title, body: body)
     }
 
@@ -387,7 +385,7 @@ extension StatusItemController {
             // User closed the window; no alert needed
             return
         case let .failed(message):
-            self.presentLoginAlert(title: "Cursor login failed", message: message)
+            self.presentLoginAlert(title: L("Cursor login failed"), message: message)
         }
     }
 

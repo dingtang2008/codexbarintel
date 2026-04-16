@@ -28,12 +28,12 @@ enum RefreshFrequency: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .manual: "Manual"
-        case .oneMinute: "1 min"
-        case .twoMinutes: "2 min"
-        case .fiveMinutes: "5 min"
-        case .fifteenMinutes: "15 min"
-        case .thirtyMinutes: "30 min"
+        case .manual: L("Manual")
+        case .oneMinute: L("1 min")
+        case .twoMinutes: L("2 min")
+        case .fiveMinutes: L("5 min")
+        case .fifteenMinutes: L("15 min")
+        case .thirtyMinutes: L("30 min")
         }
     }
 }

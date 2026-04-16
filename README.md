@@ -1,3 +1,50 @@
+# codexbarintel 🎚️
+
+> **Fork of [steipete/CodexBar](https://github.com/steipete/CodexBar)** by Peter Steinberger. All credit for the original app goes to him — please ⭐ the upstream repo.
+>
+> **本仓库为 [steipete/CodexBar](https://github.com/steipete/CodexBar) 的分支**，原作者 Peter Steinberger，请优先给上游仓库点 star。
+
+## What this fork adds / 这个分支做了什么
+
+- **Intel Mac build** — `intelinstall.sh` packages an x86_64 build for Intel Macs (upstream ships Apple Silicon only). See [Intel install](#intel-mac-build--intel-mac-构建) below.
+- **Simplified Chinese localization (简体中文)** — menu bar menu, alerts, and Preferences panels follow the system language; English is untouched.
+- **Broader Claude CLI detection** — recognizes the Claude native installer locations (`~/.local/bin/claude` from `claude.ai/install.sh`, and `~/.claude/local/claude` from `claude migrate-installer`) in addition to Homebrew / npm paths. Submitted upstream.
+
+---
+
+- **Intel Mac 构建**：`intelinstall.sh` 打出 x86_64 版本，解决 Intel 芯片 Mac 无法直接运行上游构建的问题。
+- **简体中文本地化**：状态栏菜单、提示 Alert、偏好设置均跟随系统语言显示中文，不影响英文用户。
+- **Claude CLI 原生安装路径识别**：除了 Homebrew / npm 路径，还识别 `~/.local/bin/claude`（`claude.ai/install.sh` 默认位置）与 `~/.claude/local/claude`（`claude migrate-installer` 迁移后的位置）。该修复已向上游提交。
+
+## Install / 安装
+
+### Homebrew (Intel Mac build)
+
+```bash
+brew install dingtang2008/codexbarintel/codexbarintel
+```
+
+### Intel Mac build / Intel Mac 构建
+
+Clone and run the bundled script — no Developer ID required (uses ad-hoc signing):
+
+```bash
+git clone https://github.com/dingtang2008/codexbarintel.git
+cd codexbarintel
+./intelinstall.sh
+open CodexBar.app
+```
+
+### From source (Apple Silicon) / 从源码构建（Apple Silicon）
+
+Same as upstream — see the upstream [DEVELOPMENT_SETUP.md](docs/DEVELOPMENT_SETUP.md).
+
+---
+
+# Original README below / 以下为原版 README
+
+---
+
 # CodexBar 🎚️ - May your tokens never run out.
 
 Tiny macOS 14+ menu bar app that keeps your Codex, Claude, Cursor, Gemini, Antigravity, Droid (Factory), Copilot, z.ai, Kiro, Vertex AI, Augment, Amp, JetBrains AI, OpenRouter, Perplexity, and Abacus AI limits visible (session + weekly where available) and shows when each window resets. One status item per provider (or Merge Icons mode with a provider switcher and optional Overview tab); enable what you use from Settings. No Dock icon, minimal UI, dynamic bar icons in the menu bar.
